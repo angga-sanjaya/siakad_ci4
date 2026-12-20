@@ -126,3 +126,6 @@ _modules/*
 /phpunit.xml
 
 .playwright-mcp/
+
+# Local archive
+ci4.zip

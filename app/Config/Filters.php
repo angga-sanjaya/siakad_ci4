@@ -34,11 +34,6 @@ class Filters extends BaseFilters
         'forcehttps'    => ForceHTTPS::class,
         'pagecache'     => PageCache::class,
         'performance'   => PerformanceMetrics::class,
-        'csrf'          => \CodeIgniter\Filters\CSRF::class,
-        'toolbar'       => \CodeIgniter\Filters\DebugToolbar::class,
-        'honeypot'      => \CodeIgniter\Filters\Honeypot::class,
-        'invalidchars'  => \CodeIgniter\Filters\InvalidChars::class,
-        'secureheaders' => \CodeIgniter\Filters\SecureHeaders::class,
         'auth'          => \App\Filters\AuthFilter::class,
 
     ];

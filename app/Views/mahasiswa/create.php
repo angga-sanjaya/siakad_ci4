@@ -8,6 +8,14 @@
     <p><?= esc(session()->getFlashdata('error')) ?></p>
 <?php endif; ?>
 
+<?php if (validation_errors()): ?>
+    <ul>
+        <?php foreach (validation_errors() as $error): ?>
+            <li><?= esc($error) ?></li>
+        <?php endforeach; ?>
+    </ul>
+<?php endif; ?>
+
 <form action="<?= site_url('mahasiswa/store') ?>" method="post">
 
     <?= csrf_field() ?>
@@ -17,7 +25,7 @@
         <input
             type="text"
             name="nim"
-            value="<?= old('nim') ?>"
+            value="<?= esc(old('nim')) ?>"
             required>
     </p>
 
@@ -26,7 +34,7 @@
         <input
             type="text"
             name="nama"
-            value="<?= old('nama') ?>"
+            value="<?= esc(old('nama')) ?>"
             required>
     </p>
 
@@ -35,7 +43,7 @@
         <input
             type="text"
             name="prodi"
-            value="<?= old('prodi') ?>"
+            value="<?= esc(old('prodi')) ?>"
             required>
     </p>
 

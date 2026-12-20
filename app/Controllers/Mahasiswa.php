@@ -18,7 +18,7 @@ class Mahasiswa extends BaseController
     {
         $data = [
             'title' => 'Data Mahasiswa',
-            'mahasiswa' => $this->mahasiswaModel->findAll()
+            'mahasiswa' => $this->mahasiswaModel->getAll()
         ];
 
         return view('mahasiswa/index', $data);
@@ -43,14 +43,14 @@ class Mahasiswa extends BaseController
             'prodi' => trim($this->request->getPost('prodi') ?? '')
         ];
 
-        if (
-            $data['nim'] === '' ||
-            $data['nama'] === '' ||
-            $data['prodi'] === ''
-        ) {
+        if (!$this->validateData($data, [
+            'nim' => 'required|max_length[20]',
+            'nama' => 'required|max_length[100]',
+            'prodi' => 'required|max_length[100]'
+        ])) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', 'Semua kolom wajib diisi.');
+                ->with('error', 'Periksa kembali isian formulir.');
         }
 
         $this->mahasiswaModel->insert($data);
@@ -64,7 +64,7 @@ class Mahasiswa extends BaseController
     {
         helper('form');
 
-        $mhs = $this->mahasiswaModel->find($id);
+        $mhs = $this->mahasiswaModel->getById($id);
 
         if (!$mhs) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(
@@ -81,7 +81,7 @@ class Mahasiswa extends BaseController
     // UPDATE: Memperbarui data
     public function update($id)
     {
-        $mhs = $this->mahasiswaModel->find($id);
+        $mhs = $this->mahasiswaModel->getById($id);
 
         if (!$mhs) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(
@@ -95,14 +95,14 @@ class Mahasiswa extends BaseController
             'prodi' => trim($this->request->getPost('prodi') ?? '')
         ];
 
-        if (
-            $data['nim'] === '' ||
-            $data['nama'] === '' ||
-            $data['prodi'] === ''
-        ) {
+        if (!$this->validateData($data, [
+            'nim' => 'required|max_length[20]',
+            'nama' => 'required|max_length[100]',
+            'prodi' => 'required|max_length[100]'
+        ])) {
             return redirect()->back()
                 ->withInput()
-                ->with('error', 'Semua kolom wajib diisi.');
+                ->with('error', 'Periksa kembali isian formulir.');
         }
 
         $this->mahasiswaModel->update($id, $data);
@@ -114,7 +114,7 @@ class Mahasiswa extends BaseController
     // DELETE: Menghapus data
     public function delete($id)
     {
-        $mhs = $this->mahasiswaModel->find($id);
+        $mhs = $this->mahasiswaModel->getById($id);
 
         if (!$mhs) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(
