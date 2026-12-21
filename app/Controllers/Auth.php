@@ -51,7 +51,9 @@ class Auth extends BaseController
 
     public function logout()
     {
-        session()->destroy();
+        $session = session();
+        $session->remove(['user_id', 'nama', 'username', 'logged_in']);
+        $session->regenerate(true);
 
         return redirect()->to('/login')
             ->with('success', 'Anda berhasil logout.');
